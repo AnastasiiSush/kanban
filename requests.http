@@ -1,0 +1,51 @@
+### Створити задачу
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Spring Boot",
+  "priority": "HIGH",
+  "deadline": "2026-12-31",
+  "tags": ["java", "study"]
+}
+
+> {% client.global.set("taskId", response.body.id); %}
+
+### Усі задачі
+GET http://localhost:8080/api/tasks
+
+### Одна задача
+GET http://localhost:8080/api/tasks/{{taskId}}
+
+### Пошук за тегом
+GET http://localhost:8080/api/tasks?tag=java
+
+### Пошук за назвою
+GET http://localhost:8080/api/tasks?q=spring
+
+### Перемістити в IN_PROGRESS
+PATCH http://localhost:8080/api/tasks/{{taskId}}/status
+Content-Type: application/json
+
+{"status": "IN_PROGRESS"}
+
+### Дошка по колонках
+GET http://localhost:8080/api/board
+
+### Статистика
+GET http://localhost:8080/api/board/stats
+
+### Прострочені
+GET http://localhost:8080/api/tasks/overdue
+
+### Помилка валідації: порожня назва → 400
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{"title": "", "priority": "HIGH"}
+
+### Видалити
+DELETE http://localhost:8080/api/tasks/{{taskId}}
+
+### Ще раз отримати видалену → 404
+GET http://localhost:8080/api/tasks/{{taskId}}

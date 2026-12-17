@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS tasks(
+    id UUID PRIMARY KEY,
+    seq BIGINT GENERATED ALWAYS AS IDENTITY,
+    title VARCHAR(200) NOT NULL,
+    status VARCHAR(20)  NOT NULL,
+    priority VARCHAR(20)  NOT NULL,
+    deadline DATE
+);
+CREATE TABLE IF NOT EXISTS task_tags (
+    task_id UUID NOT NULL REFERENCES tasks (id) ON DELETE CASCADE,
+    tag VARCHAR(50) NOT NULL,
+    PRIMARY KEY (task_id, tag)
+);

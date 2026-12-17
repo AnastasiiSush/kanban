@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    background: #f1f3f6;
+    color: #1f2933;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #dde1e6;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.search input {
+    width: 260px;
+}
+
+/* ---------- Forms ---------- */
+
+input, select, button {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #c5ccd3;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+button {
+    cursor: pointer;
+}
+
+.new-task {
+    padding: 16px 24px 0;
+}
+
+#task-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#task-form input[name="title"] {
+    flex: 1 1 240px;
+}
+
+#task-form button {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.error {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+/* ---------- Board ---------- */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 16px 24px 24px;
+    align-items: start;
+}
+
+.column {
+    min-height: 200px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #e4e8ed;
+    border: 2px dashed transparent;
+}
+
+.column.drop-target {
+    border-color: #2563eb;
+    background: #dbe6fb;
+}
+
+.column h2 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 12px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #52606d;
+}
+
+.empty {
+    color: #7b8794;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border-left: 4px solid #9aa5b1;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    cursor: grab;
+}
+
+.card.dragging {
+    opacity: 0.4;
+}
+
+.card.priority-HIGH { border-left-color: #e02424; }
+.card.priority-MEDIUM { border-left-color: #f59e0b; }
+.card.priority-LOW { border-left-color: #10b981; }
+
+.card-title {
+    margin: 0 0 6px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    color: #52606d;
+}
+
+.deadline.overdue {
+    color: #e02424;
+    font-weight: 600;
+}
+
+.tag {
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.card-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.card-actions button {
+    padding: 2px 8px;
+    font-size: 13px;
+}
+
+.card-actions .delete {
+    margin-left: auto;
+    color: #9b1c1c;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 700px) {
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
