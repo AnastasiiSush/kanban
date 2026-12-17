@@ -1,0 +1,6 @@
+.gradle
+.idea
+build
+*.db
+tasks.csv
+requests.http

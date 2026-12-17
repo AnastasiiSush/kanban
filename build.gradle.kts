@@ -37,6 +37,10 @@ springBoot {
     mainClass = "com.anastasiia.kanban.KanbanApplication"
 }
 
+tasks.bootJar {
+    archiveFileName = "app.jar"
+}
+
 tasks.test {
     useJUnitPlatform()
     jvmArgs("-javaagent:${mockitoAgent.asPath}")
